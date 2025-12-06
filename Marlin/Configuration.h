@@ -1451,6 +1451,7 @@
  */
 //#define NO_LCD_MENUS
 //#define SLIM_LCD_MENUS
+#define NOT_AS_SLIM_LCD_MENUS
 
 //
 // ENCODER SETTINGS

@@ -181,7 +181,9 @@ uint16_t max_display_update_time = 0;
 
   #if DISABLED(SLIM_LCD_MENUS)
     void lcd_control_temperature_preheat_material1_settings_menu();
+  #if DISABLED(NOT_AS_SLIM_LCD_MENUS)
     void lcd_control_temperature_preheat_material2_settings_menu();
+  #endif
   #endif
 
   #if DISABLED(NO_VOLUMETRICS) || ENABLED(ADVANCED_PAUSE_FEATURE)
@@ -3614,11 +3616,12 @@ void lcd_quick_feedback(const bool clear_buttons) {
       // Preheat Material 1 conf
       //
       MENU_ITEM(submenu, MSG_PREHEAT_1_SETTINGS, lcd_control_temperature_preheat_material1_settings_menu);
-
+    #if DISABLED(NOT_AS_SLIM_LCD_MENUS)
       //
       // Preheat Material 2 conf
       //
       MENU_ITEM(submenu, MSG_PREHEAT_2_SETTINGS, lcd_control_temperature_preheat_material2_settings_menu);
+    #endif
     #endif
 
     END_MENU();
@@ -3854,6 +3857,7 @@ void lcd_quick_feedback(const bool clear_buttons) {
 
     #if DISABLED(SLIM_LCD_MENUS)
 
+    #if DISABLED(NOT_AS_SLIM_LCD_MENUS)
       // M203 / M205 - Feedrate items
       MENU_ITEM(submenu, MSG_VELOCITY, lcd_control_motion_velocity_menu);
 
@@ -3862,7 +3866,7 @@ void lcd_quick_feedback(const bool clear_buttons) {
 
       // M205 - Max Jerk
       MENU_ITEM(submenu, MSG_JERK, lcd_control_motion_jerk_menu);
-
+    #endif
       // M92 - Steps Per mm
       MENU_ITEM(submenu, MSG_STEPS_PER_MM, lcd_control_motion_steps_per_mm_menu);
 
